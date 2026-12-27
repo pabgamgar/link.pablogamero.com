@@ -18,7 +18,7 @@ export const GET: APIRoute = ({ params }) => {
     return notFound();
   }
 
-  const entry = REDIRECTS_MAP[slug];
+  const entry = Object.hasOwn(REDIRECTS_MAP, slug) ? REDIRECTS_MAP[slug] : undefined;
 
   if (!entry) {
     return notFound();
